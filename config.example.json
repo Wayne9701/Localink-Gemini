@@ -1,0 +1,7 @@
+{
+  "resource": "https://your-personal-host.example/mcp/v1",
+  "issuer": "https://your-tenant.example/",
+  "clientId": "REPLACE_WITH_APP_CLIENT_ID",
+  "ownerSubject": "REPLACE_WITH_EXACT_USER_ID",
+  "port": 47631
+}
