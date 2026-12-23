@@ -19,10 +19,11 @@ mkdir "$profile/app" "$profile/Shared" "$profile/npm-cache"
 cp -R "$src/vendor/upstream" "$profile/app/upstream-tmp"
 mkdir "$profile/app/vendor"
 mv "$profile/app/upstream-tmp" "$profile/app/vendor/upstream"
-cp "$src/build-core.mjs" "$src/LICENSE" "$src/gateway.mjs" "$src/test.mjs" "$src/doctor.mjs" "$src/package.json" "$src/package-lock.json" "$profile/app/"
+cp "$src/manage.mjs" "$src/owner.mjs" "$src/bridge.mjs" "$src/bridge-test.mjs" "$src/mock-provider.mjs" "$src/build-core.mjs" "$src/LICENSE" "$src/gateway.mjs" "$src/test.mjs" "$src/doctor.mjs" "$src/package.json" "$src/package-lock.json" "$profile/app/"
 cp "$src/config.example.json" "$profile/config.json"
+cp "$src/providers.example.json" "$profile/providers.json"
 printf '%s\n' 'Localink personal acceptance: change this line to a phrase of your own, and ask Gemini to read it.' > "$profile/Shared/hello.txt"
 export npm_config_cache="$profile/npm-cache"
-(cd "$profile/app" && npm ci --ignore-scripts --no-audit --no-fund && node build-core.mjs && node test.mjs "$profile/app/vendor/build")
+(cd "$profile/app" && npm ci --ignore-scripts --no-audit --no-fund && node build-core.mjs && node test.mjs "$profile/app/vendor/build" && node bridge-test.mjs)
 trap - EXIT
 echo "Installed and local self-test passed. No service/tunnel was started. Complete HTTPS and OAuth in README."

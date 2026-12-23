@@ -33,6 +33,7 @@ try {
   const token = await sign(c.ownerSubject, c.clientId);
   const verify = verifier(c, publicKey);
   assert.equal(await verify("Bearer " + token), true);
+  assert.equal(await verify("Bearer " + token, "localink:write"), false);
   assert.equal(
     await verify("Bearer " + (await sign("different-owner", c.clientId))),
     false,
